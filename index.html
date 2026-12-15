@@ -1,0 +1,98 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Delivery Express | Tu comida favorita</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<header class="header">
+    <a href="#" class="logo">🍔 Delivery<span>Express</span></a>
+    <nav>
+        <a href="#inicio">Inicio</a>
+        <a href="#restaurantes">Restaurantes</a>
+        <a href="#menu">Menú</a>
+    </nav>
+    <button class="cart-button" onclick="toggleCart()">
+        🛒 Mi carrito (<span id="cart-count">0</span>)
+    </button>
+</header>
+
+<section class="hero" id="inicio">
+    <div class="hero-content">
+        <span class="tag">TU COMIDA FAVORITA, EN MINUTOS</span>
+        <h1>¡El antojo que tienes, nosotros lo llevamos!</h1>
+        <p>Descubre restaurantes, elige tus platos favoritos y disfruta sin salir de casa.</p>
+        <a href="#menu" class="main-button">Ver menú →</a>
+    </div>
+    <div class="hero-image">🍕🍔🍟</div>
+</section>
+
+<section class="section" id="restaurantes">
+    <h2>Restaurantes populares</h2>
+    <p class="subtitle">Encuentra tu lugar favorito.</p>
+
+    <div class="restaurant-grid">
+        <article class="restaurant">
+            <div class="restaurant-icon">🍔</div>
+            <h3>Burger House</h3>
+            <p>Hamburguesas y combos</p>
+            <span>⭐ 4.8 · 25-35 min</span>
+        </article>
+        <article class="restaurant">
+            <div class="restaurant-icon">🍕</div>
+            <h3>Pizza Time</h3>
+            <p>Pizzas artesanales</p>
+            <span>⭐ 4.9 · 30-40 min</span>
+        </article>
+        <article class="restaurant">
+            <div class="restaurant-icon">🍗</div>
+            <h3>Chicken House</h3>
+            <p>Pollo y acompañamientos</p>
+            <span>⭐ 4.7 · 20-30 min</span>
+        </article>
+    </div>
+</section>
+
+<section class="section menu-section" id="menu">
+    <h2>Nuestro menú</h2>
+    <p class="subtitle">¡Selecciona lo que más te guste!</p>
+
+    <div class="filters">
+        <button class="filter active" onclick="filterProducts('Todos', this)">Todos</button>
+        <button class="filter" onclick="filterProducts('Hamburguesas', this)">Hamburguesas</button>
+        <button class="filter" onclick="filterProducts('Pizzas', this)">Pizzas</button>
+        <button class="filter" onclick="filterProducts('Pollo', this)">Pollo</button>
+    </div>
+
+    <div class="product-grid" id="product-grid"></div>
+</section>
+
+<div class="cart-overlay" id="cart-overlay" onclick="closeCart()"></div>
+
+<aside class="cart-panel" id="cart-panel">
+    <div class="cart-header">
+        <h2>🛒 Mi carrito</h2>
+        <button onclick="closeCart()" class="close-button">✕</button>
+    </div>
+
+    <div id="cart-items"></div>
+
+    <div class="cart-total">
+        <h3>Total: <span id="cart-total">RD$ 0</span></h3>
+        <button class="main-button checkout" onclick="checkout()">Confirmar pedido</button>
+    </div>
+</aside>
+
+<footer>
+    <h2>🍔 DeliveryExpress</h2>
+    <p>Tu comida favorita, directamente hasta tu puerta.</p>
+    <p>© 2026 DeliveryExpress. Proyecto académico.</p>
+</footer>
+
+<script src="script.js"></script>
+</body>
+</html>
